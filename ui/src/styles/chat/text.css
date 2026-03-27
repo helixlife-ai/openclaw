@@ -82,6 +82,7 @@
   border-radius: 6px;
   padding: 10px 12px;
   overflow-x: auto;
+  line-height: 1;
 }
 
 .chat-text :where(pre code) {
