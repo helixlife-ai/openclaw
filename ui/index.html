@@ -61,6 +61,63 @@
         } catch (e) {}
       })();
     </script>
+    <script>
+      (function () {
+        var AP = Array.prototype;
+        if (!AP.at) {
+          AP.at = function (i) {
+            var n = this.length;
+            var idx = Math.trunc(i) || 0;
+            if (idx < 0) idx += n;
+            return idx < 0 || idx >= n ? undefined : this[idx];
+          };
+          if (String.prototype.at === undefined) {
+            String.prototype.at = AP.at;
+          }
+        }
+        if (!AP.findLast) {
+          AP.findLast = function (fn, ctx) {
+            for (var i = this.length - 1; i >= 0; i--) {
+              if (fn.call(ctx, this[i], i, this)) return this[i];
+            }
+          };
+          AP.findLastIndex = function (fn, ctx) {
+            for (var i = this.length - 1; i >= 0; i--) {
+              if (fn.call(ctx, this[i], i, this)) return i;
+            }
+            return -1;
+          };
+        }
+        if (!AP.toSorted) {
+          AP.toSorted = function (fn) {
+            return AP.slice.call(this).sort(fn);
+          };
+        }
+        if (!AP.toReversed) {
+          AP.toReversed = function () {
+            return AP.slice.call(this).reverse();
+          };
+        }
+        if (!AP.toSpliced) {
+          AP.toSpliced = function (start, deleteCount) {
+            var arr = AP.slice.call(this);
+            var items = AP.slice.call(arguments, 2);
+            AP.splice.apply(arr, [start, deleteCount].concat(items));
+            return arr;
+          };
+        }
+        if (!Object.hasOwn) {
+          Object.hasOwn = function (obj, key) {
+            return Object.prototype.hasOwnProperty.call(obj, key);
+          };
+        }
+        if (typeof structuredClone === "undefined") {
+          window.structuredClone = function (val) {
+            return JSON.parse(JSON.stringify(val));
+          };
+        }
+      })();
+    </script>
   </head>
   <body>
     <openclaw-app></openclaw-app>

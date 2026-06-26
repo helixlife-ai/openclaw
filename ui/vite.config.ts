@@ -26,11 +26,15 @@ export default defineConfig(() => {
     publicDir: path.resolve(here, "public"),
     optimizeDeps: {
       include: ["lit/directives/repeat.js"],
+      esbuildOptions: {
+        target: ["safari14"],
+      },
     },
     build: {
       outDir: path.resolve(here, "../dist/control-ui"),
       emptyOutDir: true,
       sourcemap: true,
+      target: ["safari14"],
       // Keep CI/onboard logs clean; current control UI chunking is intentionally above 500 kB.
       chunkSizeWarningLimit: 1024,
     },
